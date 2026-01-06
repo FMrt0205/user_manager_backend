@@ -25,9 +25,13 @@ namespace user_manager_backend.Service
            return _userRepository.GetUserByID(id);
         }
 
-        public List<User> GetUsers()
+        public List<User> GetUsers(string? name)
         {
-            return _userRepository.GetUsers();
+            List<User> users = _userRepository.GetUsers().ToList();
+            if (!string.IsNullOrWhiteSpace(name)) {
+                return  users.Where(u => u.Name.Contains(name, StringComparison.OrdinalIgnoreCase)).ToList();
+            }
+            return users;
         }
 
         public void UpdateUser(User user)

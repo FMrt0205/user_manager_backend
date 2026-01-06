@@ -13,9 +13,9 @@ namespace user_manager_backend.Controllers
             this._userService = userService;
         }
         [HttpGet]
-        public IActionResult GetUsers()
+        public IActionResult GetUsers(string? name)
         {
-            var users = _userService.GetUsers();
+            var users = _userService.GetUsers(name);
             return Ok(users);
         }
         [HttpGet("{id}")]
@@ -29,7 +29,7 @@ namespace user_manager_backend.Controllers
             return Ok(user);
         }
         [HttpPost]
-        public IActionResult CreateUser(Models.User user)
+        public IActionResult CreateUser([FromBody] Models.User user)
         {
             _userService.CreateUser(user);
             return CreatedAtAction(nameof(GetUserById), new { id = user.Id }, user);
