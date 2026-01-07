@@ -10,7 +10,7 @@ using user_manager_backend.Data;
 namespace user_manager_backend.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20260105202723_InitialCreate")]
+    [Migration("20260106235250_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
